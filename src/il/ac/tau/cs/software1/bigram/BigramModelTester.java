@@ -11,19 +11,35 @@ import java.util.Arrays;
  */
 public class BigramModelTester {
     public static final String ALL_YOU_NEED_FILENAME = "resources/bigram/all_you_need.txt";
-    public static final String ALL_YOU_NEED_MODEL_DIR = "resources/bigram/all_you_need_model";
+    public static final String ALL_YOU_NEED_MODEL_DIR = "resources/bigram/all_you_need_mode";
+    //
+    public static final String ALICE_FILENAME = "resources/bigram/alice.txt";
+    public static final String ALICE_MODEL_DIR = "resources/bigram/alice_model";
 
+    public static final String EMMA_FILENAME = "resources/bigram/emma.txt";
+    public static final String EMMA_MODEL_DIR = "resources/bigram/emma_model";
+
+    public static final String MOBY_DICK_FILENAME = "resources/bigram/moby_dick.txt";
+    public static final String MOBY_DICK_MODEL_DIR = "resources/bigram/moby_dick_model";
+
+    public static final String SENSE_AND_SENSIBILITY_FILENAME = "resources/bigram/sense_and_sensibility.txt";
+    public static final String SENSE_AND_SENSIBILITY_MODEL_DIR = "resources/bigram/sense_and_sensibility_model";
+
+    public static final String THURSDAY_FILENAME = "resources/bigram/the_man_who_was_thursday.txt";
+    public static final String THURSDAY_MODEL_DIR = "resources/bigram/the_man_who_was_thursday_model";
+    //
     // Whole books (all of them are in the public domain). Add your own!
     // Moby Dick is the only one with more than MAX_VOCABULARY_SIZE different words;
-    // its model needs about 1 GB of memory, so remove it from the list if you get an OutOfMemoryError.
+    // its model needs about 1 GB of memory, so remove it from the list if you get
+    // an OutOfMemoryError.
     public static final String[] BOOKS = {
-        "resources/bigram/emma.txt",
-        "resources/bigram/alice.txt",
-        "resources/bigram/sense_and_sensibility.txt",
-        "resources/bigram/the_man_who_was_thursday.txt",
-        "resources/bigram/moby_dick.txt",
+            "resources/bigram/emma.txt",
+            "resources/bigram/alice.txt",
+            "resources/bigram/sense_and_sensibility.txt",
+            "resources/bigram/the_man_who_was_thursday.txt",
+            "resources/bigram/moby_dick.txt",
     };
-    public static final String[] WORDS_TO_TRY = {"good", "he", "said", "man", "day"};
+    public static final String[] WORDS_TO_TRY = { "good", "he", "said", "man", "day" };
 
     public static void main(String[] args) throws IOException {
         BigramModel sG = new BigramModel();
@@ -31,10 +47,20 @@ public class BigramModelTester {
         if (voc.length != 5) {
             System.out.println("Error 1.1");
         }
-        if (!Arrays.equals(voc, new String[]{"love", "all", "you", "need", "is"})) {
+        if (!Arrays.equals(voc, new String[] { "love", "all", "you", "need", "is" })) {
             System.out.println("Error 1.2");
         }
-
+        System.out.println(java.util.Arrays.toString(voc));
+        //
+        // ---------- all_you_need.txt ----------
+        voc = sG.buildVocabularyIndex(ALL_YOU_NEED_FILENAME);
+        if (voc.length != 5) {
+            System.out.println("Error 1.1");
+        }
+        if (!Arrays.equals(voc, new String[] { "love", "all", "you", "need", "is" })) {
+            System.out.println("Error 1.2");
+        }
+        //
         int[][] counts = sG.buildCountsArray(ALL_YOU_NEED_FILENAME, voc);
         if (counts[0][0] != 3) { // count of "love love"
             System.out.println("Error 2.1");
@@ -47,7 +73,7 @@ public class BigramModelTester {
         sG.saveModel(ALL_YOU_NEED_MODEL_DIR);
         sG.loadModel(ALL_YOU_NEED_MODEL_DIR);
 
-        if (!Arrays.equals(sG.mVocabulary, new String[]{"love", "all", "you", "need", "is"})) {
+        if (!Arrays.equals(sG.mVocabulary, new String[] { "love", "all", "you", "need", "is" })) {
             System.out.println("Error 4.1");
         }
         if (sG.mBigramCounts[0][0] != 3) { // count of "love love"
